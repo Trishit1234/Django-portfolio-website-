@@ -1,0 +1,17 @@
+{% extends 'portfolio/base.html' %}
+{% block content %}
+<article class="my-4">
+  <h1 class="h2">{{ project.title }}</h1>
+  {% if project.tech_stack %}
+    <p><span class="badge text-bg-secondary">{{ project.tech_stack }}</span></p>
+  {% endif %}
+  {% if project.thumbnail %}
+    <img src="{{ project.thumbnail }}" class="img-fluid rounded mb-3" alt="{{ project.title }}">
+  {% endif %}
+  <p>{{ project.description }}</p>
+  <div class="d-flex gap-2">
+    {% if project.repo_url %}<a class="btn btn-outline-secondary" href="{{ project.repo_url }}" target="_blank" rel="noopener">Repository</a>{% endif %}
+    {% if project.live_url %}<a class="btn btn-success" href="{{ project.live_url }}" target="_blank" rel="noopener">Live Demo</a>{% endif %}
+  </div>
+</article>
+{% endblock %}
